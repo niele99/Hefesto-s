@@ -1,0 +1,1204 @@
+/* Estilos das telas Modelo, Ficha Técnica e Produto Final.
+   Mantidos isolados da identidade visual global do Hefesto. */
+.pagina-modelo,
+.pagina-ficha-tecnica,
+.pagina-produto-final {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 auto;
+    box-sizing: border-box;
+}
+
+/*==================Modelos==============================================================================================*/
+.pagina-modelo {
+    margin: 0;
+    padding: 20px 20px 60px;
+    background: linear-gradient(135deg, #f5e4e2 0%, #fdfaf7 100%);
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2b2b2b;
+}
+
+.pagina-modelo .container-pai_modelo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    gap: 0;
+}
+
+.pagina-modelo .container-pai_modelo .bolinhas-modelo1,
+.pagina-modelo .container-pai_modelo .bolinhas-modelo2 {
+    display: none;
+}
+
+.pagina-modelo .consulta-card_consulta_modelo {
+    width: 100%;
+    max-width: 1280px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 24px;
+    padding: 28px 24px 22px;
+    box-shadow: 0 10px 30px rgba(80, 40, 35, 0.08);
+}
+
+.pagina-modelo .consulta-busca_consulta_modelo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    background: linear-gradient(135deg, #f8efef 0%, #f9f3f2 100%);
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 18px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+}
+
+.pagina-modelo .consulta-icone-busca_consulta_modelo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8b0000, #b32626);
+    color: #fff;
+    font-size: 28px;
+    box-shadow: 0 8px 18px rgba(139, 0, 0, 0.18);
+}
+
+.pagina-modelo .consulta-label_consulta_modelo {
+    color: #8b0000;
+    font-size: clamp(1.2rem, 2vw, 2rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pagina-modelo .consulta-input-container_consulta_modelo {
+    margin-left: auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border: 1px solid #e3c9c9;
+    border-radius: 12px;
+    background: #fffdfd;
+    overflow: hidden;
+}
+
+.pagina-modelo .consulta-input_consulta_modelo {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0 18px;
+    color: #2b2b2b;
+    font-size: 1rem;
+    outline: none;
+}
+
+.pagina-modelo .consulta-input_consulta_modelo::placeholder {
+    color: #a99695;
+}
+
+.pagina-modelo .consulta-botao-busca_consulta_modelo {
+    width: 54px;
+    height: 48px;
+    border: none;
+    background: linear-gradient(135deg, #8b0000, #b32626);
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-modelo .consulta-botao-busca_consulta_modelo:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(139, 0, 0, 0.18);
+}
+
+.pagina-modelo .consulta-tabela-container_consulta_modelo {
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 18px;
+    background: #fff;
+}
+
+.pagina-modelo .consulta-tabela_consulta_modelo {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.pagina-modelo .consulta-tabela_consulta_modelo thead th {
+    padding: 16px 14px;
+    background: linear-gradient(180deg, #f8efef, #f4e9e9);
+    color: #8b0000;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.08);
+}
+
+.pagina-modelo .consulta-tabela_consulta_modelo tbody td {
+    padding: 16px 14px;
+    color: #2f2f2f;
+    text-align: left;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.08);
+    background: #fff;
+}
+
+.pagina-modelo .consulta-tabela_consulta_modelo tbody tr:nth-child(odd) td {
+    background: #fffaf9;
+}
+
+.pagina-modelo .consulta-status_consulta_modelo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    color: #4f3a3a;
+}
+
+.pagina-modelo .consulta-switch_consulta_modelo {
+    position: relative;
+    width: 52px;
+    height: 28px;
+    display: inline-block;
+}
+
+.pagina-modelo .consulta-switch_consulta_modelo input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.pagina-modelo .consulta-slider_consulta_modelo {
+    position: absolute;
+    inset: 0;
+    background: #d8d2d2;
+    border-radius: 999px;
+    transition: 0.2s ease;
+}
+
+.pagina-modelo .consulta-slider_consulta_modelo::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 4px;
+    top: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    transition: 0.2s ease;
+}
+
+.pagina-modelo .consulta-switch_consulta_modelo input:checked + .consulta-slider_consulta_modelo {
+    background: #8b0000;
+}
+
+.pagina-modelo .consulta-switch_consulta_modelo input:checked + .consulta-slider_consulta_modelo::before {
+    transform: translateX(24px);
+}
+
+.pagina-modelo .consulta-ficha-botao_consulta_modelo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 98px;
+    height: 42px;
+    border: 1px solid #e3c9c9;
+    border-radius: 10px;
+    background: #fff8f7;
+    color: #8b0000;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagina-modelo .consulta-ficha-botao_consulta_modelo:hover {
+    background: #f7e5e3;
+    transform: translateY(-1px);
+}
+
+.pagina-modelo .menu-selecao-tela {
+    position: sticky;
+    top: 20px;
+    z-index: 20;
+    width: min(100%, 760px);
+    margin: 0 auto 35px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: #ffffff;
+    border-radius: 50px;
+    box-shadow: 0 7px 20px rgba(65, 40, 35, 0.12);
+    border: 1px solid rgba(139, 0, 0, 0.08);
+}
+
+.pagina-modelo .menu-selecao-tela .menu-item {
+    flex: 1;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #8b0000;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.pagina-modelo .menu-selecao-tela .menu-item i {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.pagina-modelo .menu-selecao-tela .menu-item:hover {
+    background: #f6e5e3;
+    color: #8b0000;
+    text-decoration: none;
+}
+
+.pagina-modelo .menu-selecao-tela .menu-item.ativo {
+    background: #8b0000;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.pagina-modelo .menu-selecao-tela .menu-item.ativo:hover {
+    background: #8b0000;
+    color: #ffffff;
+}
+
+@media (max-width: 900px) {
+    .pagina-modelo {
+        padding: 16px 16px 40px;
+    }
+
+    .pagina-modelo .consulta-busca_consulta_modelo {
+        flex-wrap: wrap;
+    }
+
+    .pagina-modelo .consulta-label_consulta_modelo {
+        font-size: 1.2rem;
+        white-space: normal;
+    }
+
+    .pagina-modelo .consulta-input-container_consulta_modelo {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .pagina-modelo .consulta-card_consulta_modelo {
+        padding: 22px 18px 18px;
+    }
+}
+
+/* --------------Bolinhas Decorativas------------------------ */
+.pagina-modelo .bolinhas {
+    position: fixed;
+    background-image:
+        radial-gradient(circle, #B77A7D 2px, transparent 2px);
+    background-size: 20px 20px;
+    opacity: 0.4;
+    z-index: -1;
+}
+
+/*linha com ponto que separa*/
+.pagina-modelo .linha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pagina-modelo .linha span {
+    flex: 1;
+    height: 1px;
+    background-color: #f0c8c8;
+}
+
+.pagina-modelo .ponto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #f0c8c8;
+    margin: 0 15px;
+}
+
+
+
+/* =================FICHA TECNICA=================================================================================================== */
+
+/* ---------------- fundo ---------------- */
+
+.pagina-ficha-tecnica {
+    margin: 0;
+    padding: 20px 20px 60px;
+    background: linear-gradient(
+        135deg,
+        #f5e4e2 0%,
+        #fdfaf7 100%
+    );
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2b2b2b;
+}
+
+/* ---------------- container pricipal ---------------- */
+.pagina-ficha-tecnica .container-pai_ficha-tec {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    gap: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* ---------------- nav seleção de telas ---------------- */
+.pagina-ficha-tecnica .menu-selecao-tela {
+    position: sticky;
+    top: 20px;
+    z-index: 20;
+    width: min(100%, 760px);
+    margin: 0 auto 35px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: #ffffff;
+    border-radius: 50px;
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    box-shadow: 0 7px 20px rgba(65, 40, 35, 0.12);
+}
+
+/* itens da nav*/
+.pagina-ficha-tecnica .menu-selecao-tela .menu-item {
+    flex: 1;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #8b0000;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+/* ícones do menu */
+.pagina-ficha-tecnica .menu-item i {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* hover do menu */
+.pagina-ficha-tecnica .menu-item:hover {
+    background: #f6e5e3;
+    color: #8b0000;
+    text-decoration: none;
+}
+
+/* item ativo */
+.pagina-ficha-tecnica .menu-item.ativo {
+    background: #8b0000;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.pagina-ficha-tecnica .menu-item.ativo:hover {
+    background: #8b0000;
+    color: #ffffff;
+}
+
+/* ---------------- container do conteúdo ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 30px 28px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(80, 40, 35, 0.08);
+}
+
+/* ---------------- cabeçalho ---------------- */
+.pagina-ficha-tecnica .header_ficha-tec {
+    width: 100%;
+    margin-bottom: 28px;
+}
+
+.pagina-ficha-tecnica .titulo_ficha-tec {
+    margin: 0;
+    color: #8b0000;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.pagina-ficha-tecnica .subtitulo_ficha-tec {
+    margin: 10px 0 0;
+    color: #6c4c4d;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* ========================= Divisão dos dois cards ================================================================================= */
+.pagina-ficha-tecnica .conteudo_ficha-tec {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 30px;
+    width: 100%;
+}
+
+/* ---------------- cards ---------------- */
+.pagina-ficha-tecnica .card_ficha-tec {
+    min-width: 0;
+    padding: 28px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(80, 40, 35, 0.07);
+}
+
+/* ---------------- títulos ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec h2,
+.pagina-ficha-tecnica .container_ficha-tec h3 {
+    color: #8b0000;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.pagina-ficha-tecnica .card-titulo_ficha-tec {
+    font-size: 1.2rem;
+}
+
+/* ---------------- labels ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec label {
+    display: block;
+    margin-bottom: 8px;
+    color: #573b3b;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* ---------------- campos ---------------- */
+.pagina-ficha-tecnica .campo_ficha-tec {
+    margin-bottom: 24px;
+}
+
+/* ---------------- INPUTS E SELECTS ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec input:not([type="checkbox"]):not([type="radio"]),
+.pagina-ficha-tecnica .container_ficha-tec select {
+    width: 100%;
+    max-width: 100%;
+    display: block;
+    min-height: 48px;
+    padding: 10px 15px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    background-color: #fffdfd;
+    border: 1px solid #e3c9c9;
+    border-radius: 10px;
+    color: #2b2b2b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    outline: none;
+    box-shadow: none;
+    transition: all 0.2s ease;
+}
+
+/* placeholder */
+.pagina-ficha-tecnica .container_ficha-tec input::placeholder {
+    color: #a99695;
+}
+
+/* foco dos focos */
+.pagina-ficha-tecnica .container_ficha-tec input:focus,
+.pagina-ficha-tecnica .container_ficha-tec select:focus {
+    border-color: #a51f22;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.10);
+}
+
+/* cursor dos selects */
+.pagina-ficha-tecnica .container_ficha-tec select {
+    cursor: pointer;
+}
+
+/* ---------------- botão adicionar ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec button,
+.pagina-ficha-tecnica .container_ficha-tec input[type="submit"] {
+    display: block;
+    min-height: 44px;
+    padding: 10px 22px;
+    margin: 22px auto;
+    border: 1px solid #8b0000;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #8b0000,
+        #b32626
+    );
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+/* hover do botão */
+.pagina-ficha-tecnica .container_ficha-tec button:hover,
+.pagina-ficha-tecnica .container_ficha-tec input[type="submit"]:hover {
+    background: #a51f22;
+    box-shadow: 0 6px 15px rgba(139, 0, 0, 0.18);
+    transform: translateY(-1px);
+}
+
+/* ---------------- tabelas ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec table {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+/* cabeçalho da tabela */
+.pagina-ficha-tecnica .container_ficha-tec table thead th {
+    padding: 16px 14px;
+    background: linear-gradient(
+        180deg,
+        #f8efef,
+        #f4e9e9
+    );
+    color: #8b0000;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.08);
+}
+
+/* células da tabela */
+.pagina-ficha-tecnica .container_ficha-tec table tbody td {
+    padding: 16px 14px;
+    color: #2f2f2f;
+    font-size: 0.95rem;
+    background: #ffffff;
+    border-bottom: 1px solid rgba(139, 0, 0, 0.08);
+}
+
+/* linhas alternadas */
+.pagina-ficha-tecnica .container_ficha-tec table tbody tr:nth-child(odd) td {
+    background: #fffaf9;
+}
+
+/* última linha */
+.pagina-ficha-tecnica .container_ficha-tec table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ---------------- divisórias ---------------- */
+.pagina-ficha-tecnica .container_ficha-tec hr {
+    border: none;
+    border-top: 1px solid #f0c8c8;
+    margin: 25px 0;
+}
+
+
+/* ============= Botão Salvar ========================== */
+.area-botao-salvar_ficha-tec {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.botao-salvar_ficha-tec {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    min-width: 180px;
+    padding: 12px 30px;
+    background-color: #8b0000;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.botao-salvar_ficha-tec:hover {
+    background-color: #a51f22;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.botao-salvar_ficha-tec:active {
+    transform: scale(0.98);
+}
+
+.botao-salvar_ficha-tec i {
+    font-size: 17px;
+}
+
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 600px) {
+
+    .pagina-ficha-tecnica {
+
+        padding: 12px 10px 30px;
+
+    }
+
+    .pagina-ficha-tecnica .menu-selecao-tela {
+
+        border-radius: 20px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .pagina-ficha-tecnica .menu-item {
+
+        min-width: 100%;
+
+        min-height: 45px;
+
+    }
+
+    .pagina-ficha-tecnica .container_ficha-tec {
+
+        padding: 22px 15px;
+
+        border-radius: 18px;
+
+    }
+
+    .pagina-ficha-tecnica .titulo_ficha-tec {
+
+        font-size: 1.8rem;
+
+    }
+
+    .pagina-ficha-tecnica .card_ficha-tec {
+
+        padding: 20px 15px;
+
+        border-radius: 16px;
+
+    }
+
+    .pagina-ficha-tecnica .container_ficha-tec table {
+
+        display: block;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+
+    }
+
+}
+
+
+
+/* ==========================================
+   MODAL - FICHA TÉCNICA
+========================================== */
+
+.modal-ficha {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(70, 0, 0, 0.20);
+}
+
+
+/* CABEÇALHO */
+
+.modal-ficha-header {
+    background: linear-gradient(135deg, #8b0000, #a51f22);
+    color: white;
+    padding: 22px 26px;
+    border-bottom: none;
+}
+
+.modal-ficha-header .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.modal-subtitulo {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #f5dddd;
+}
+
+.modal-ficha-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+}
+
+
+/* CORPO DO MODAL */
+
+.modal-ficha .modal-body {
+    padding: 25px;
+}
+
+
+/* INFORMAÇÕES DO MODELO */
+
+.modal-info-modelo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #f8eeee;
+
+    border-radius: 10px;
+
+    padding: 13px 16px;
+
+    margin-bottom: 25px;
+}
+
+.modal-info-modelo span {
+    color: #6b5555;
+    font-size: 14px;
+}
+
+.modal-info-modelo strong {
+    color: #8b0000;
+    font-size: 16px;
+}
+
+
+/* TÍTULO DA TABELA */
+
+.modal-tabela-titulo {
+    color: #8b0000;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+
+/* TABELA */
+
+.modal-tabela {
+    margin-bottom: 0;
+    vertical-align: middle;
+}
+
+.modal-tabela thead th {
+    background: #8b0000;
+    color: white;
+
+    font-size: 13px;
+
+    padding: 13px;
+
+    white-space: nowrap;
+}
+
+.modal-tabela tbody td {
+    padding: 13px;
+
+    color: #443838;
+
+    font-size: 14px;
+
+    background-color: transparent !important;
+}
+
+
+/* LINHAS ALTERNADAS */
+
+.modal-tabela tbody tr:nth-child(odd) {
+    background-color: #fffaf9 !important;
+}
+
+.modal-tabela tbody tr:nth-child(even) {
+    background-color: #ffffff !important;
+}
+
+
+/* RODAPÉ */
+
+.modal-botao-fechar {
+    background: #8b0000;
+
+    color: white;
+
+    border-radius: 9px;
+
+    padding: 9px 24px;
+
+    font-weight: 600;
+}
+
+.modal-botao-fechar:hover {
+    background: #a51f22;
+    color: white;
+}
+
+
+/* BOTÃO VER FICHA */
+
+.consulta-ficha-botao_consulta_modelo {
+    border: none;
+
+    background: #8b0000;
+
+    color: white;
+
+    padding: 8px 16px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.consulta-ficha-botao_consulta_modelo:hover {
+    background: #a51f22;
+
+    transform: translateY(-1px);
+}
+
+
+
+/* ============================= Produto Final ====================================================================================== */
+
+/* ---------------- fundo ---------------- */
+.pagina-produto-final {
+    margin: 0;
+    padding: 20px 20px 60px;
+    background: linear-gradient(
+        135deg,
+        #f5e4e2 0%,
+        #fdfaf7 100%
+    );
+    font-family: Arial, Helvetica, sans-serif;
+    color: #2b2b2b;
+}
+
+/* ---------------- container principal ---------------- */
+.pagina-produto-final .container-pai_produto-final {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+    gap: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* ---------------- nav das telas ---------------- */
+.pagina-produto-final .menu-selecao-tela {
+    position: sticky;
+    top: 20px;
+    z-index: 20;
+    width: min(100%, 760px);
+    margin: 0 auto 35px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: #ffffff;
+    border-radius: 50px;
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    box-shadow: 0 7px 20px rgba(65, 40, 35, 0.12);
+}
+
+/* ---------------- itens do menu ---------------- */
+.pagina-produto-final .menu-selecao-tela .menu-item {
+    flex: 1;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #8b0000;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+/* ícones do menu */
+.pagina-produto-final .menu-item i {
+    font-size: 22px;
+    line-height: 1;
+}
+
+/* hover */
+.pagina-produto-final .menu-item:hover {
+    background: #f6e5e3;
+    color: #8b0000;
+    text-decoration: none;
+}
+
+/* item ativo */
+.pagina-produto-final .menu-item.ativo {
+    background: #8b0000;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+
+.pagina-produto-final .menu-item.ativo:hover {
+    background: #8b0000;
+    color: #ffffff;
+}
+
+/* ==================== card principal  ============================== */
+.pagina-produto-final .card-produto-final {
+    width: 100%;
+    max-width: 650px;
+    margin: 10px auto 0;
+    padding: 32px 45px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(139, 0, 0, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(80, 40, 35, 0.08);
+}
+
+/* ----------------cabeçalho ---------------- */
+.pagina-produto-final .header_produto-final {
+    width: 100%;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* título */
+.pagina-produto-final .titulo_produto-final {
+    margin: 0;
+    color: #8b0000;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+/* subtítulo */
+.pagina-produto-final .subtitulo_produto-final {
+    margin: 10px 0 0;
+    color: #6c4c4d;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* =========== formulário centralizado ============================= */
+.pagina-produto-final .card-produto-final form {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ---------------- campos ---------------- */
+.pagina-produto-final .campo-produto-final {
+    width: 100%;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* labels */
+.pagina-produto-final .campo-produto-final label {
+    display: block;
+    margin-bottom: 9px;
+    color: #573b3b;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: left;
+}
+/* ---------------- selects ---------------- */
+.pagina-produto-final .campo-produto-final select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-height: 46px;
+    padding: 10px 15px;
+    margin: 0;
+    box-sizing: border-box;
+    background-color: #fffdfd;
+    border: 1px solid #e3c9c9;
+    border-radius: 10px;
+    color: #2b2b2b;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.95rem;
+    text-align: left;
+    outline: none;
+    box-shadow: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+/* foco dos campos */
+.pagina-produto-final .campo-produto-final select:focus {
+    border-color: #a51f22;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.10);
+}
+
+/* ================== botão salvar ==================== */
+.pagina-produto-final .btn-salvar-produto-final {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 170px;
+    min-height: 46px;
+    padding: 10px 22px;
+    margin: 30px auto 0;
+    border: 1px solid #8b0000;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #8b0000,
+        #b32626
+    );
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover do botão */
+.pagina-produto-final .btn-salvar-produto-final:hover {
+    background: #a51f22;
+    box-shadow: 0 6px 15px rgba(139, 0, 0, 0.18);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   RESPONSIVIDADE
+========================================================== */
+
+@media (max-width: 600px) {
+
+    .pagina-produto-final {
+
+        padding: 12px 10px 30px;
+
+    }
+
+    .pagina-produto-final .menu-selecao-tela {
+
+        border-radius: 20px;
+
+        flex-wrap: wrap;
+
+    }
+
+    .pagina-produto-final .menu-item {
+
+        min-width: 100%;
+
+        min-height: 45px;
+
+    }
+
+    .pagina-produto-final .card-produto-final {
+
+        max-width: 100%;
+
+        margin-top: 0;
+
+        padding: 25px 18px;
+
+        border-radius: 18px;
+
+    }
+
+    .pagina-produto-final .titulo_produto-final {
+
+        font-size: 1.7rem;
+
+    }
+
+    .pagina-produto-final .subtitulo_produto-final {
+
+        font-size: 0.88rem;
+
+    }
+
+    .pagina-produto-final .card-produto-final form {
+
+        max-width: 100%;
+
+    }
+
+}
