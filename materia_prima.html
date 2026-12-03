@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+.container-pai_materia-prima{width:min(96%,1500px);margin:34px auto;padding:22px 26px;background:#fffafa;border-radius:28px;box-shadow:0 8px 28px rgba(70,20,20,.06)}
+.topo-card{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:28px;flex-wrap:wrap}
+.topo-card h1{color:#821719;font-size:30px;font-weight:750;margin:0}
+.pesquisa-area_materia-prima form{display:flex;gap:12px;min-width:min(700px,75vw)}
+.pesquisa_materia-prima{flex:1;min-width:180px;border:0;border-radius:10px;background:#f4eae7;padding:15px 18px;outline-color:#9d2424}
+.btn-filtro,.btn-cadastrar{border:0;border-radius:10px;background:#9b2020;color:#fff;padding:13px 25px;text-decoration:none;font-weight:600}
+.tabela_materia-prima{overflow:auto;border:1px solid #e8dfdc;border-radius:14px;padding:12px}
+.tabela_materia-prima table{width:100%;min-width:1120px;border-collapse:collapse;text-align:center}
+.tabela_materia-prima th{background:#9b2020;color:white;padding:16px 12px;border:1px solid #eadfdb;font-weight:700}
+.tabela_materia-prima td{background:#f5e4e0;color:#493a37;padding:22px 12px;border-bottom:1px solid #e8d5d0}
+.tabela_materia-prima tr:nth-child(even) td{background:#faeeeb}
+.status-mp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.status-ponto{width:10px;height:10px;border-radius:50%;display:inline-block;background:#2e8b57}
+.status-ponto.inativo{background:#aaa}
+.botoes{display:flex;justify-content:flex-end;margin-top:20px}
+@media(max-width:700px){.container-pai_materia-prima{padding:16px;margin:15px auto}.topo-card h1{font-size:24px}.pesquisa-area_materia-prima form{min-width:100%;width:100%}}
+</style>
+<div class="container-pai_materia-prima">
+    <div class="topo-card">
+        <h1>Matéria-Prima</h1>
+        <div class="pesquisa-area_materia-prima">
+            <form action="{{ url_for('consulta_materia_prima') }}" method="GET">
+                <input type="text" name="q" value="{{ termo or '' }}" class="pesquisa_materia-prima" placeholder="Pesquisar matéria-prima ou fornecedor">
+                <button type="submit" class="btn-filtro">Filtro</button>
+            </form>
+        </div>
+    </div>
+    <div class="tabela_materia-prima">
+        <table>
+            <thead><tr>
+                <th>Código</th><th>Matéria-prima</th><th>Fornecedor</th>
+                <th>Estoque mínimo</th><th>Estoque</th><th>D. última reposição</th>
+                <th>D. validade</th><th>Descrição</th><th>Localização</th><th>Status</th>
+            </tr></thead>
+            <tbody>
+            {% for material in materiais %}
+                <tr>
+                    <td>{{ material.id }}</td>
+                    <td>{{ material.nome_materia_prima }}</td>
+                    <td>{{ material.nome_fornecedor or material.pedido_fornecedor_id or '-' }}</td>
+                    <td>{{ material.min_estoque_materia_prima or 0 }}</td>
+                    <td>{{ material.estoque_materia_prima or 0 }}</td>
+                    <td>{{ material.d_ult_reposicao_materia_prima or '-' }}</td>
+                    <td>{{ material.d_validade_materia_prima or '-' }}</td>
+                    <td>{{ material.descricao_materia_prima or '-' }}</td>
+                    <td>Rua {{ material.barracao_rua_materia_primacol or '-' }}, andar {{ material.barracao_andar_materia_prima or '-' }}, número {{ material.barracao_num_materia_prima or '-' }}</td>
+                    <td><span class="status-mp"><i class="status-ponto {{ 'inativo' if material.ativado_materia_prima != 0 else '' }}"></i>{{ 'Ativo' if material.ativado_materia_prima == 0 else 'Inativo' }}</span></td>
+                </tr>
+            {% else %}
+                <tr><td colspan="10">Nenhuma matéria-prima encontrada.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="botoes"><a class="btn-cadastrar" href="{{ url_for('materia_prima') }}">+ Cadastrar Novo</a></div>
+</div>
+{% endblock %}

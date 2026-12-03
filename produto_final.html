@@ -1,0 +1,111 @@
+
+{%extends 'base.html' %}
+{% block conteudo %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/telas_modelos.css') }}">
+
+
+
+
+    <div class="pagina-produto-final">
+    <div class="container-pai_produto-final">
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menu-selecao-tela" aria-label="Menu de seleção de tela">
+
+            <a href="{{ url_for('modelos') }}" class="menu-item">
+                <i class="bi bi-box-seam"></i>
+                <span>Modelo</span>
+            </a>
+
+            <a href="{{ url_for('ficha_tecnica') }}" class="menu-item">
+                <i class="bi bi-clipboard-data"></i>
+                <span>Ficha Técnica</span>
+            </a>
+
+            <a href="{{ url_for('produto_final') }}" class="menu-item ativo">
+                <i class="bi bi-bag-check"></i>
+                <span>Produto Final</span>
+            </a>
+
+        </nav>
+
+
+        <!-- CARD PRINCIPAL -->
+        <main class="card-produto-final">
+
+            <!-- CABEÇALHO -->
+            <div class="header_produto-final">
+
+                <h1 class="titulo_produto-final">
+                    PRODUTO FINAL
+                </h1>
+
+                <p class="subtitulo_produto-final">
+                    Selecione os componentes para montar o produto final
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO -->
+            <form action="{{ url_for('produto_final') }}" method="POST" id="form-produto-final">
+                <div class="campo-produto-final">
+                    <label for="pedido_cliente_id">Pedido do cliente</label>
+                    <select id="pedido_cliente_id" name="pedido_cliente_id" required>
+                        <option value="" selected disabled>Selecione o pedido</option>
+                        {% for pedido in pedidos %}
+                        <option value="{{ pedido.id }}">
+                            Pedido #{{ pedido.id }} — {{ pedido.nome_cliente or 'Cliente não identificado' }}
+                            {% if pedido.op_pedido_cliente %} — OP {{ pedido.op_pedido_cliente }}{% endif %}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-produto-final">
+                    <label for="produto_id">Modelo / Produto</label>
+                    <select id="produto_id" name="produto_id" required>
+                        <option value="" selected disabled>Selecione o modelo</option>
+                        {% for modelo in modelos %}
+                        <option value="{{ modelo.id }}">{{ modelo.nome_produto }} — ID {{ modelo.id }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="campo-produto-final">
+                    <label for="capa_id">Capa</label>
+                    <select id="capa_id" name="capa_id" disabled>
+                        <option value="">Selecione primeiro um modelo</option>
+                    </select>
+                </div>
+
+                <div class="campo-produto-final">
+                    <label for="miolo_id">Miolo</label>
+                    <select id="miolo_id" name="miolo_id" disabled>
+                        <option value="">Selecione primeiro um modelo</option>
+                    </select>
+                </div>
+
+                <div class="campo-produto-final">
+                    <label for="adereco_id">Adereço</label>
+                    <select id="adereco_id" name="adereco_id" disabled>
+                        <option value="">Selecione primeiro um modelo</option>
+                    </select>
+                </div>
+
+                <p id="mensagem-componentes" class="small text-muted" role="status">
+                    Os componentes serão carregados conforme a ficha técnica do modelo selecionado.
+                </p>
+
+                <button type="submit" class="btn-salvar-produto-final">
+                    <i class="bi bi-floppy"></i>
+                    Salvar
+                </button>
+            </form>
+
+        </main>
+
+    </div>
+    </div> <!-- .pagina-produto-final -->
+<script src="{{ url_for('static', filename='js/produto_final.js') }}"></script>
+{% endblock %}

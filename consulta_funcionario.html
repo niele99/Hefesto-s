@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container-pai_pedido-cliente">
+  <div class="menu-pill" id="menu-pill-consulta-funcionario">
+    <ul class="nav nav-pills" id="nav-pills-consulta-funcionario">
+      <li class="nav-item" id="nav-item-consulta-funcionario">
+        <a class="nav-link" id="nav-link-consulta-funcionario" href="{{ url_for('consulta_cliente') }}">Cliente</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" id="nav-link-consulta-funcionario" href="{{ url_for('consulta_fornecedor') }}">Fornecedor</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link active" id="nav-link-consulta-funcionario-active" href="{{ url_for('consulta_funcionario') }}">Funcionário</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" id="nav-link-consulta-funcionario" href="{{ url_for('consulta_produtos') }}">Produto</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="search-wrapper">
+    <form class="search-form" method="GET" action="{{ url_for('consulta_funcionario') }}">
+      <input type="text" name="q" value="{{ termo|default('') }}" placeholder="Buscar funcionário por nome, ID ou classificação...">
+      <button type="submit" aria-label="Buscar">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+
+  <div class="container bg-white mt-4 rounded-4 border p-4">
+    <h3 class="mb-3">Funcionário</h3>
+
+    <div class="card p-3">
+      <table class="table table-striped text-center table-success">
+        <thead class="thead-green-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Email</th>
+            <th>CPF</th>
+            <th>Classificação</th>
+            <th>CEP</th>
+            <th>Foto</th>
+            <th>Número CLT</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for registro in funcionarios|default([]) %}
+          <tr>
+            <td>{{ registro.id }}</td>
+            <td>{{ registro.nome_funcionario }}</td>
+            <td>{{ registro.tel_funcionario }}</td>
+            <td>{{ registro.email_funcionario }}</td>
+            <td>{{ registro.cpf_funcionario }}</td>
+            <td>{{ registro.classificacao_funcionario }}</td>
+            <td>{{ registro.cep_funcionario }}</td>
+            <td>{% if registro.foto_funcionario %}<img src="{{ registro.foto_funcionario }}" alt="Foto" width="42">{% else %}—{% endif %}</td>
+            <td>{{ registro.num_clt_funcionario }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('deletar_funcionarios', indice=registro.id) }}" onsubmit="return confirm('Excluir este funcionário?');">
+                <button class="btn btn-danger btn-sm" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="10">Nenhum funcionário cadastrado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

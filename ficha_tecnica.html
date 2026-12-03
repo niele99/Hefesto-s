@@ -1,0 +1,176 @@
+
+{%extends 'base.html' %}
+{% block conteudo %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/telas_modelos.css') }}">
+
+
+
+
+
+    <div class="pagina-ficha-tecnica">
+    <div class="container-pai_ficha-tec">
+
+        <!-- MENU DE SELEÇÃO DE TELAS -->
+        <nav class="menu-selecao-tela" aria-label="Menu de seleção de tela">
+
+            <a href="{{ url_for('modelos') }}" class="menu-item">
+                <i class="bi bi-box-seam"></i>
+                <span>Modelo</span>
+            </a>
+
+            <a href="{{ url_for('ficha_tecnica') }}" class="menu-item ativo">
+                <i class="bi bi-clipboard-data"></i>
+                <span>Ficha Técnica</span>
+            </a>
+
+            <a href="{{ url_for('produto_final') }}" class="menu-item">
+                <i class="bi bi-bag-check"></i>
+                <span>Produto Final</span>
+            </a>
+
+        </nav>
+
+        <main class="container_ficha-tec">
+
+            <!-- CABEÇALHO -->
+            <div class="header_ficha-tec">
+
+                <h1 class="titulo_ficha-tec">Ficha Técnica</h1>
+
+                <p class="subtitulo_ficha-tec">
+                    Monte a ficha técnica do modelo
+                </p>
+
+            </div>
+
+            <section class="conteudo_ficha-tec">
+
+                <!-- DIV 1: CADASTRO -->
+                <div class="card_ficha-tec cadastro-card_ficha-tec">
+
+                    <h2 class="card-titulo_ficha-tec">
+                        Adicionar Matéria-prima
+                    </h2>
+
+                    <!-- NOME -->
+                    <div class="campo_ficha-tec">
+
+                        <label class="label_ficha-tec" for="nome_ficha-tec">
+                            Nome
+                        </label>
+
+                        <select class="form-select select_ficha-tec" id="produto-ficha-tec" required>
+                            <option value="" selected disabled>Selecione o modelo/produto</option>
+                            {% for modelo in modelos %}
+                            <option value="{{ modelo.id }}">{{ modelo.nome_produto }} (ID {{ modelo.id }})</option>
+                            {% endfor %}
+                        </select>
+
+                    </div>
+
+                    <!-- SELEÇÃO DA MATÉRIA-PRIMA -->
+                    <div class="campo_ficha-tec">
+
+                        <label class="label_ficha-tec" for="materia-prima_ficha-tec">
+                            Matéria-prima
+                        </label>
+
+                        <div class="select-container_ficha-tec">
+
+                            <!-- BACK-END: preencher com as matérias-primas cadastradas no banco -->
+                            <select class="form-select select_ficha-tec" id="materia-prima_ficha-tec">
+                                <option value="" selected disabled>Selecione uma matéria-prima</option>
+                                {% for material in materiais %}
+                                <option value="{{ material.id }}">{{ material.nome_materia_prima }} — {{ material.tipo_materia_prima or 'Sem tipo' }}</option>
+                                {% endfor %}
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- QUANTIDADE -->
+                    <div class="campo_ficha-tec">
+
+                        <label class="label_ficha-tec" for="quantidade_ficha-tec">
+                            Quantidade
+                        </label>
+
+                        <input
+                            type="number"
+                            class="form-control input_ficha-tec"
+                            id="quantidade_ficha-tec"
+                            placeholder="Digite a quantidade"
+                            min="0.01"
+                            step="any"
+                        >
+
+                    </div>
+
+                    <!-- BOTÃO ADICIONAR -->
+                    <button type="button" class="btn botao-adicionar_ficha-tec" id="adicionar-material-ficha">
+
+                        <i class="bi bi-plus-lg"></i>
+                        Adicionar
+
+                    </button>
+
+                </div>
+
+
+                <!-- DIV 2: CONSULTA -->
+                <div class="card_ficha-tec tabela-card_ficha-tec">
+
+                    <h2 class="card-titulo_ficha-tec">
+                        Matérias-primas adicionadas
+                    </h2>
+
+                    <div class="table-responsive tabela-container_ficha-tec">
+
+                        <table class="table tabela_ficha-tec">
+
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Matéria-prima</th>
+                                    <th>Quantidade</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="corpo-tabela-ficha-tec">
+                                <tr><td colspan="4" class="text-center">Selecione um modelo para carregar sua ficha técnica.</td></tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- BOTÃO SALVAR -->
+                    <div class="area-botao-salvar_ficha-tec">
+
+                        <button
+                            type="button"
+                            class="btn botao-salvar_ficha-tec"
+                            id="botao-salvar-ficha-tec"
+                        >
+
+                            <i class="bi bi-check-lg"></i>
+                            Salvar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    </div> <!-- .pagina-ficha-tecnica -->
+    <script src="{{ url_for('static', filename='js/ficha_tecnica.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock %}

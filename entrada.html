@@ -1,0 +1,243 @@
+
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container-pai_entrada">
+
+    <div class="bolinhas bolinhas-entrada1"></div>
+    <div class="bolinhas bolinhas-entrada2"></div>
+
+    <main class="entrada-container_entrada">
+
+        <section class="entrada-card_entrada">
+
+            <div class="entrada-header_entrada">
+                <div class="entrada-icone_entrada">
+                    <i class="bi bi-inbox"></i>
+                </div>
+
+                <div>
+                    <h1 class="entrada-titulo_entrada">Entrada</h1>
+                    <p>Gerenciamento de recebimentos de fornecedores</p>
+                </div>
+            </div>
+
+            <!-- MENSAGENS -->
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    {% for categoria, mensagem in mensagens %}
+                        <div class="alert alert-{{ categoria }} alert-dismissible fade show" role="alert">
+                            {{ mensagem }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- FORMULÁRIO DE CADASTRO -->
+            <div class="mb-4">
+
+                <h4>Registrar nova entrega</h4>
+
+                <form action="{{ url_for('entrada') }}" method="POST">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label">Item</label>
+                            <input
+                                type="text"
+                                name="item_entrega_fornecedor"
+                                class="form-control"
+                                placeholder="Nome do material"
+                                required>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Fornecedor</label>
+
+                            <select name="fornecedor_id" class="form-select" required>
+                                <option value="">Selecione um fornecedor</option>
+
+                                {% for fornecedor in fornecedores %}
+                                    <option value="{{ fornecedor.id }}">
+                                        {{ fornecedor.nome_fornecedor }}
+                                    </option>
+                                {% endfor %}
+
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Quantidade</label>
+                            <input
+                                type="number"
+                                name="quantidadde_entrega_fornecedor"
+                                class="form-control"
+                                min="1"
+                                required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Valor unitário (R$)</label>
+                            <input
+                                type="number"
+                                name="valor_unt_entrega_fornecedor"
+                                class="form-control"
+                                min="0.01"
+                                step="0.01"
+                                required>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Valor total (R$)</label>
+                            <input
+                                type="number"
+                                name="valor_total_entrrega_fornecedor"
+                                class="form-control"
+                                min="0.01"
+                                step="0.01"
+                                required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Observações</label>
+                            <textarea
+                                name="observacao_entrega_fornecedor"
+                                class="form-control"
+                                rows="2"
+                                maxlength="100"
+                                placeholder="Observações sobre a entrega"></textarea>
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-plus-circle"></i>
+                                Cadastrar entrega
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+            </div>
+
+            <hr>
+
+            <!-- TABELA DE ENTREGAS -->
+            <div class="entrada-tabela-container_entrada">
+
+                <h4>Entregas cadastradas</h4>
+
+                <table class="entrada-tabela_entrada">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Item</th>
+                            <th>Data prevista</th>
+                            <th>Quantidade</th>
+                            <th>Fornecedor</th>
+                            <th>Valor total</th>
+                            <th>Observações</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for entrega in entregas %}
+
+                            <tr>
+
+                                <td>
+                                    <span class="entrada-numero_entrada">
+                                        {{ entrega.id }}
+                                    </span>
+                                </td>
+
+                                <td>{{ entrega.item_entrega_fornecedor }}</td>
+
+                                <td>{{ entrega.data_prevista }}</td>
+
+                                <td>{{ entrega.quantidadde_entrega_fornecedor }}</td>
+
+                                <td>
+                                    <span class="entrada-fornecedor_entrada">
+                                        {{ entrega.fornecedor_nome }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    R$ {{ "%.2f"|format(entrega.valor_total_entrrega_fornecedor|float) }}
+                                </td>
+
+                                <td>
+                                    {{ entrega.observacao_entrega_fornecedor or "—" }}
+                                </td>
+
+                                <td>
+                                    {% if entrega.status_entrega_fornecedor == 1 %}
+                                        <span class="badge bg-success">
+                                            Recebido
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">
+                                            Pendente
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if entrega.status_entrega_fornecedor == 0 %}
+
+                                        <form
+                                            action="{{ url_for('confirmar_entrega', indice=entrega.id) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Confirma o recebimento desta entrega?');">
+
+                                            <button type="submit" class="btn btn-sm btn-success">
+                                                <i class="bi bi-check-circle"></i>
+                                                Confirmar
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <span class="text-success">
+                                            <i class="bi bi-check-circle-fill"></i>
+                                            Concluído
+                                        </span>
+
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="9" class="text-center">
+                                    Nenhuma entrega cadastrada.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

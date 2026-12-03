@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<div class="container-pai_pedido-cliente">
+  <div class="menu-pill" id="menu-pill-consulta_fornecedor">
+    <ul class="nav nav-pills" id="nav-pills-consulta_fornecedor">
+      <li class="nav-item" id="nav-item-consulta_fornecedor">
+        <a class="nav-link" id="nav-link-consulta_fornecedor" href="{{ url_for('consulta_cliente') }}">Cliente</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link active" id="nav-link-consulta-fornecedor-active" href="{{ url_for('consulta_fornecedor') }}">Fornecedor</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" id="nav-link-consulta_fornecedor" href="{{ url_for('consulta_funcionario') }}">Funcionário</a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" id="nav-link-consulta_fornecedor" href="{{ url_for('consulta_produtos') }}">Produto</a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="search-wrapper">
+    <form class="search-form" method="GET" action="{{ url_for('consulta_fornecedor') }}">
+      <input type="text" name="q" value="{{ termo|default('') }}" placeholder="Buscar fornecedor por nome, CNPJ ou matéria-prima...">
+      <button type="submit" aria-label="Buscar">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+
+  <div class="container bg-white mt-4 rounded-4 border p-4">
+    <h3 class="mb-3">Fornecedores</h3>
+
+    <div class="card p-3">
+      <table class="table table-striped text-center table-success">
+        <thead class="thead-green-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nome Empresa</th>
+            <th>CNPJ</th>
+            <th>Email</th>
+            <th>Telefone</th>
+            <th>CEP</th>
+            <th>Matéria-prima</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for registro in fornecedores|default([]) %}
+          <tr>
+            <td>{{ registro.id }}</td>
+            <td>{{ registro.nome_fornecedor }}</td>
+            <td>{{ registro.cnpj_fornecedor }}</td>
+            <td>{{ registro.email_fornecedor }}</td>
+            <td>{{ registro.tel_fornecedor }}</td>
+            <td>{{ registro.cep_fornecedor }}</td>
+            <td>{{ registro.materia_prima_fornecedor }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('del_fornecedore', indice=registro.id) }}" onsubmit="return confirm('Excluir este fornecedor?');">
+                <button class="btn btn-danger btn-sm" type="submit">Excluir</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="8">Nenhum fornecedor cadastrado.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

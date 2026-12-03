@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<style>
+.container-pai_historico-compras{width:min(96%,1500px);margin:38px auto;padding:34px;background:#fff;border-radius:26px;box-shadow:0 8px 28px rgba(70,20,20,.06)}
+.header_historico-compras{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:30px}
+.titulo_historico-compras{font-size:clamp(25px,3vw,44px);line-height:1.15;font-weight:800;color:#921919;margin:0;text-transform:uppercase}
+.subtitulo_historico-compras{color:#76615d;margin:8px 0 0}
+.titulo-area_historico-compras{display:flex;align-items:center;gap:18px}
+.icone_historico-compras{width:64px;height:64px;border-radius:17px;background:#f8eeec;display:grid;place-items:center;color:#921919;font-size:28px}
+.filtros_historico-compras{display:flex;gap:12px;flex-wrap:wrap}
+.filtro_historico-compras,.filtro-select_historico-compras{display:flex;align-items:center;gap:10px;border:1px solid #e3d8d4;border-radius:12px;padding:0 14px;min-height:52px;color:#8d1d1d}
+.filtro_historico-compras input,.filtro-select_historico-compras select{border:0;outline:0;background:transparent;padding:10px;color:#493a37}
+.tabela-card_historico-compras{border:1px solid #eee6e3;border-radius:18px;padding:18px}
+.tabela-container_historico-compras{overflow:auto}
+.tabela_historico-compras{width:100%;min-width:1100px;border-collapse:collapse;text-align:center}
+.tabela_historico-compras th{background:#9b2020;color:white;padding:15px 10px;font-size:13px}
+.tabela_historico-compras td{background:#f7e9e6;padding:22px 10px;color:#4b3b38;border-bottom:1px solid #eadbd7}
+.tabela_historico-compras tr:nth-child(even) td{background:#fbf0ed}
+.status_historico-compras{display:inline-block;padding:6px 12px;border-radius:18px;font-size:12px;font-weight:700}
+.status-concluido_historico-compras{background:#e2f1e5;color:#27613a}
+.status-pendente_historico-compras{background:#fff0d6;color:#80520b}
+@media(max-width:700px){.container-pai_historico-compras{padding:18px;margin:16px auto}.titulo-area_historico-compras{align-items:flex-start}.icone_historico-compras{width:48px;height:48px}}
+</style>
+<main class="container-pai_historico-compras">
+    <div class="header_historico-compras">
+        <div class="titulo-area_historico-compras">
+            <div class="icone_historico-compras"><i class="bi bi-cart3"></i></div>
+            <div><h1 class="titulo_historico-compras">Histórico de Compras</h1><p class="subtitulo_historico-compras">Acompanhe todas as compras realizadas</p></div>
+        </div>
+        <div class="filtros_historico-compras">
+            <div class="filtro_historico-compras"><i class="bi bi-calendar3"></i><input type="month" id="filtro-periodo_historico-compras" aria-label="Filtrar por mês"></div>
+            <div class="filtro-select_historico-compras"><select id="filtro-fornecedor_historico-compras"><option value="">Todos os fornecedores</option>{% for fornecedor in fornecedores %}<option value="{{ fornecedor|lower }}">{{ fornecedor }}</option>{% endfor %}</select><i class="bi bi-chevron-down"></i></div>
+        </div>
+    </div>
+    <section class="tabela-card_historico-compras"><div class="tabela-container_historico-compras">
+        <table class="tabela_historico-compras" id="tabela-historico-compras">
+            <thead><tr><th>Código</th><th>Data entrega</th><th>Data realização</th><th>Quantidade</th><th>Valor total</th><th>Valor unitário</th><th>Prazo final</th><th>Data término</th><th>Fornecedor</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody>
+            {% for compra in compras %}
+                <tr data-mes="{{ compra.d_entrega_historico_compra.strftime('%Y-%m') if compra.d_entrega_historico_compra and compra.d_entrega_historico_compra.strftime is defined else (compra.d_entrega_historico_compra|string)[:7] }}" data-fornecedor="{{ (compra.nome_fornecedor or '')|lower }}">
+                    <td>{{ compra.id }}</td>
+                    <td>{{ compra.d_entrega_historico_compra or '-' }}</td>
+                    <td>{{ compra.d_realizacao_historico_compra or '-' }}</td>
+                    <td>{{ compra.quantidadde_entrega_fornecedor or '-' }}</td>
+                    <td>R$ {{ '%.2f'|format(compra.valor_total_entrrega_fornecedor|float) }}</td>
+                    <td>R$ {{ '%.2f'|format(compra.valor_unt_entrega_fornecedor|float) }}</td>
+                    <td>{{ compra.prazo_final or '-' }}</td>
+                    <td>{{ compra.d_entrega_historico_compra or '-' }}</td>
+                    <td>{{ compra.nome_fornecedor or '-' }}</td>
+                    <td><span class="status_historico-compras {{ 'status-concluido_historico-compras' if compra.status_entrega_fornecedor == 1 else 'status-pendente_historico-compras' }}">{{ 'Concluído' if compra.status_entrega_fornecedor == 1 else 'Pendente' }}</span></td>
+                    <td>-</td>
+                </tr>
+            {% else %}<tr><td colspan="11">Nenhuma compra encontrada.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div></section>
+</main>
+<script>
+(() => {
+ const periodo=document.getElementById('filtro-periodo_historico-compras');
+ const fornecedor=document.getElementById('filtro-fornecedor_historico-compras');
+ const linhas=[...document.querySelectorAll('#tabela-historico-compras tbody tr[data-mes]')];
+ function filtrar(){linhas.forEach(tr=>{const okMes=!periodo.value||tr.dataset.mes===periodo.value;const okFornecedor=!fornecedor.value||tr.dataset.fornecedor===fornecedor.value;tr.hidden=!(okMes&&okFornecedor);});}
+ periodo.addEventListener('change',filtrar); fornecedor.addEventListener('change',filtrar);
+})();
+</script>
+{% endblock %}
